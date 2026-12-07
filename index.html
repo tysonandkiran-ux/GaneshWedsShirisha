@@ -59,37 +59,43 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 #innerBg{transition:opacity .9s}
 .card.at-hero #innerBg{opacity:0}
 .hero.on{transition-delay:0s}
-.hero{perspective:1800px}
 .hero-box{position:relative;width:min(100%,calc(100dvh*941/1672));aspect-ratio:941/1672;container-type:inline-size;
-  transform-style:preserve-3d;transition:transform 1.6s cubic-bezier(.5,0,.2,1)}
-.hero-box.closed{transform:translateY(-1%) scale(.74) rotateY(180deg)}
-.hero-box.lift{transform:translateY(-3%) scale(.79) rotateY(180deg);transition-duration:.6s}
-.face{position:absolute;inset:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
-.face.front{background:url(img/bg-hero.jpg) center/100% 100% no-repeat}
-.hero-box:not(.done) .face{border-radius:1.2cqw;box-shadow:0 2cqw 6cqw rgba(70,55,40,.22),0 .4cqw 1.2cqw rgba(70,55,40,.14)}
+  transition:transform 1.8s cubic-bezier(.3,.7,.2,1)}
+.hero-box.veiled{transform:scale(.88)}
+.face{position:absolute;inset:0}
+.face.front{background:url(img/bg-hero.jpg) center/100% 100% no-repeat;transition:filter 1.8s ease}
+.hero-box.veiled .face.front{filter:blur(2.5px) saturate(.75) brightness(1.03)}
+.hero-box:not(.done) .face{border-radius:1.2cqw;box-shadow:0 2cqw 6cqw rgba(70,55,40,.2),0 .4cqw 1.2cqw rgba(70,55,40,.12)}
 .hero-box.done .face.front{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%),linear-gradient(transparent 0,#000 2.4%,#000 97.6%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 2%,#000 98%,transparent 100%),linear-gradient(transparent 0,#000 2.4%,#000 97.6%,transparent 100%);mask-composite:intersect}
-.face.back{transform:rotateY(180deg);background:#f1ebe4 url(img/bg-paper.jpg) 0 0/52% auto repeat;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:24%;overflow:hidden}
-.face.back::before{content:"";position:absolute;inset:4.5%;border:1px solid #cfc5b9;border-radius:2.4cqw;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 1px 0 #fff}
-.face.back::after{content:"";position:absolute;inset:6.3%;border:.6px solid #ddd4c9;border-radius:1.6cqw}
-.back .bg-g{width:13cqw;height:15cqw;color:#5c5f7c}
-.back .bl{margin-top:5cqw;font-size:2.7cqw;font-weight:600;letter-spacing:.36em;text-transform:uppercase;color:#5f5e64;margin-right:-.36em}
-.back .bn{margin-top:4cqw;font-weight:300;font-size:8.6cqw;letter-spacing:.15em;text-transform:uppercase;color:#45444a;line-height:1.08;margin-right:-.15em}
-.back .bn em{display:block;font-family:var(--script);font-style:normal;text-transform:none;letter-spacing:0;font-size:6cqw;color:#5f5e64;margin:1.5cqw 0}
-.back .bo{width:34cqw;height:3.2cqw;margin:5cqw auto 0;color:#a39a8f}
-.back .bd{margin-top:3.5cqw;font-size:4.2cqw;letter-spacing:.2em;color:#45444a;margin-right:-.2em}
-.ribbon{position:absolute;left:-2%;right:-2%;top:76%;height:7cqw;display:flex;z-index:2}
-.ribbon i{flex:1;background:linear-gradient(180deg,#5b69a4,#93a0d6 28%,#7381bd 52%,#a7b2e2 74%,#5d6ba6);box-shadow:0 .5cqw 1.2cqw rgba(40,45,90,.25);
-  transition:transform 1s cubic-bezier(.6,0,.4,1),opacity .8s}
-.ribbon i:first-child{transform-origin:left}.ribbon i:last-child{transform-origin:right}
-.bow{position:absolute;left:50%;top:79.5%;width:30cqw;height:20cqw;margin:-10cqw 0 0 -15cqw;z-index:3;transition:transform .7s cubic-bezier(.5,-0.4,.5,1.4),opacity .5s}
-.bow svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 .6cqw 1cqw rgba(40,45,90,.3))}
-.bow .wx{position:absolute;left:50%;top:50%;width:13cqw;height:13cqw;margin:-6.5cqw 0 0 -6.5cqw;border-radius:47% 53% 50% 50%/52% 46% 54% 48%;display:grid;place-items:center;
-  background:radial-gradient(circle at 35% 30%,#97a3d6,#6473ad 55%,#4c5893);box-shadow:inset -2px -3px 6px rgba(30,35,80,.35),inset 2px 2px 5px rgba(255,255,255,.25),0 3px 8px rgba(40,40,80,.3)}
-.bow .wx span{font-size:4.2cqw;color:rgba(240,242,255,.92);text-shadow:0 -1px 0 rgba(30,35,80,.45)}
-.bow .wx em{font-family:var(--script);font-style:normal;font-size:3.6cqw}
-.hero-box.untie .ribbon i:first-child{transform:translateX(-115%);opacity:0}
-.hero-box.untie .ribbon i:last-child{transform:translateX(115%);opacity:0}
-.hero-box.untie .bow{transform:scale(.3) rotate(-20deg);opacity:0}
+/* vellum jacket over the card */
+.vellum{position:absolute;inset:-1.2%;z-index:6;border-radius:1.6cqw;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:linear-gradient(165deg,rgba(253,251,248,.80),rgba(245,241,236,.72));-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.75),0 1.5cqw 4cqw rgba(70,55,40,.14);transform-origin:50% 0;
+  transition:transform 1.5s cubic-bezier(.6,0,.25,1),opacity 1.2s ease .2s}
+.vellum::before{content:"";position:absolute;inset:3.2%;border:1px solid rgba(160,150,140,.35);border-radius:1.2cqw}
+.vellum::after{content:"";position:absolute;top:-20%;bottom:-20%;width:40%;left:-60%;transform:skewX(-18deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:glint 4.5s ease-in-out 1s infinite}
+@keyframes glint{0%{left:-60%}35%,100%{left:130%}}
+.vellum .vg{width:12cqw;height:13.5cqw;color:#55587a}
+.vellum .vl{margin-top:4cqw;font-size:2.8cqw;font-weight:600;letter-spacing:.36em;text-transform:uppercase;color:#56555b;margin-right:-.36em}
+.vellum .vm{position:relative;width:26cqw;height:26cqw;margin-top:5cqw}
+.vellum .vm b{position:absolute;font-weight:300;font-size:13cqw;line-height:1;color:#4a494f}
+.vellum .vm b.g{left:4%;top:0}.vellum .vm b.s{right:6%;bottom:0}
+.vellum .vm i{position:absolute;left:50%;top:6%;height:88%;width:1px;background:linear-gradient(transparent,#7d7b80 30%,#7d7b80 70%,transparent);transform:rotate(30deg)}
+.vellum .vm em{position:absolute;left:38%;top:33%;font-family:var(--script);font-style:normal;font-size:8cqw;color:#5a6aa6}
+.vellum .vn{margin-top:5cqw;font-weight:300;font-size:6cqw;letter-spacing:.16em;text-transform:uppercase;color:#45444a;margin-right:-.16em}
+.vellum .vn em{font-family:var(--script);font-style:normal;text-transform:none;letter-spacing:0;font-size:5cqw;color:#5f5e64;margin:0 1.5cqw}
+.vellum .vd{margin-top:3cqw;font-size:3.6cqw;letter-spacing:.24em;color:#56555b;margin-right:-.24em}
+.vseal{position:absolute;left:50%;bottom:7%;width:16cqw;height:16cqw;margin-left:-8cqw;z-index:7;display:grid;place-items:center;
+  border-radius:47% 53% 50% 50%/52% 46% 54% 48%;background:radial-gradient(circle at 35% 30%,#97a3d6,#6473ad 55%,#4c5893);
+  box-shadow:inset -2px -3px 6px rgba(30,35,80,.35),inset 2px 2px 5px rgba(255,255,255,.25),0 3px 8px rgba(40,40,80,.3);
+  transition:transform .6s cubic-bezier(.5,-0.5,.5,1.5),opacity .45s;animation:sealb 2.4s ease-in-out infinite}
+.vseal::before{content:"";position:absolute;inset:14%;border-radius:50%;border:1px solid rgba(255,255,255,.3)}
+.vseal span{font-size:5cqw;color:rgba(240,242,255,.94);text-shadow:0 -1px 0 rgba(30,35,80,.45)}
+.vseal em{font-family:var(--script);font-style:normal;font-size:4.2cqw}
+@keyframes sealb{50%{transform:scale(1.06)}}
+.hero-box.lifting .vseal{transform:scale(.3) rotate(-25deg);opacity:0;animation:none}
+.hero-box.lifting .vellum{transform:translateY(-112%) rotate(-5deg);opacity:0}
 .h{position:absolute;transform:translateX(-50%);white-space:nowrap;text-align:center;color:var(--ink)}
 .h.rv{opacity:0;transform:translate(-50%,8px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
 .hero.show .h.rv{opacity:1;transform:translate(-50%,0)}
@@ -195,17 +201,16 @@ textarea{resize:none;height:34px}
 .nav{position:absolute;inset:0;pointer-events:none;z-index:4;transition:opacity .6s}
 .nav.hide{opacity:0}
 .nav.hide *{pointer-events:none!important}
-.dots{position:absolute;left:45.2%;transform:translateX(-50%);bottom:calc(47.6cqw + 4px);display:flex;gap:5px}
+.dots{position:absolute;left:45.4%;transform:translateX(-50%);bottom:calc(47.6cqw + 8px);display:flex;gap:5px}
 .dots i{width:4px;height:4px;border-radius:50%;background:#cfc6bb;transition:.4s}
 .dots i.on{background:var(--blue);width:12px;border-radius:3px}
-.next{position:absolute;pointer-events:auto;left:29.8%;width:30%;bottom:calc(38.6cqw);height:calc(7.8cqw);display:flex;justify-content:center;padding-top:calc(1.6cqw);
-  font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:#45444a;border-radius:4cqw}
-.prev,.arrow{position:absolute;pointer-events:auto;bottom:calc(42.5cqw - 15px);width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
-  border:1px solid #c4bbb0;background:rgba(240,235,229,.9);color:var(--ink);box-shadow:inset 1px 1px 1px #fff,0 2px 6px rgba(70,60,50,.1);transition:opacity .3s,transform .2s}
-.prev{left:calc(29.8% - 38px)}.arrow.nx{left:calc(59.8% + 8px)}
-.prev:active,.arrow:active{transform:scale(.92)}
-.prev svg,.arrow svg{width:12px;height:12px}
-.arrow.nx svg{animation:nudgeR 1.8s ease-in-out infinite}
+.navbox{position:absolute;pointer-events:auto;left:29.8%;width:31.3%;bottom:39cqw;height:8.6cqw;display:flex;align-items:flex-start;padding-top:2.1cqw}
+.navbox button{display:flex;align-items:center;justify-content:center;height:22px;color:#45444a}
+.navbox .next{flex:1;font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;margin-right:-.28em}
+.navbox .prev,.navbox .arrow{width:22%;flex:none}
+.navbox svg{width:13px;height:13px}
+.navbox .arrow svg{animation:nudgeR 1.8s ease-in-out infinite}
+.navbox button:active{opacity:.5}
 @keyframes nudgeR{50%{transform:translateX(2px)}}
 
 /* music */
@@ -271,22 +276,15 @@ textarea{resize:none;height:34px}
 
   <!-- ============ HERO (matches the reference artwork) ============ -->
   <section class="hero on" id="hero" aria-label="Wedding invitation">
-    <div class="hero-box closed" id="heroBox">
-      <div class="face back" aria-hidden="true">
-        <svg class="bg-g"><use href="#ganesha"/></svg>
-        <p class="bl">The wedding of</p>
-        <p class="bn">Ganesh<em>with</em>Shirisha</p>
-        <svg class="bo"><use href="#orn"/></svg>
-        <p class="bd">16 · 12 · 2026</p>
-        <div class="ribbon"><i></i><i></i></div>
-        <div class="bow">
-          <svg viewBox="0 0 120 80"><defs><linearGradient id="rb" x1="0" x2="1"><stop offset="0" stop-color="#5b69a4"/><stop offset=".5" stop-color="#9aa6da"/><stop offset="1" stop-color="#5d6ba6"/></linearGradient></defs>
-            <path d="M60 40C44 18 14 8 8 22c-6 15 22 26 52 18z" fill="url(#rb)"/><path d="M60 40C76 18 106 8 112 22c6 15-22 26-52 18z" fill="url(#rb)"/>
-            <path d="M58 42l-16 34 10-3 6 7 4-36zM62 42l16 34-10-3-6 7-4-36z" fill="url(#rb)"/>
-            <path d="M18 20c10 2 26 10 38 18M102 20c-10 2-26 10-38 18" stroke="rgba(255,255,255,.35)" stroke-width="1.2" fill="none"/></svg>
-          <div class="wx"><span>G<em>&amp;</em>S</span></div>
-        </div>
+    <div class="hero-box veiled" id="heroBox">
+      <div class="vellum" aria-hidden="true">
+        <svg class="vg"><use href="#ganesha"/></svg>
+        <p class="vl">You are invited</p>
+        <div class="vm"><b class="g">G</b><i></i><em>&amp;</em><b class="s">S</b></div>
+        <p class="vn">Ganesh<em>&amp;</em>Shirisha</p>
+        <p class="vd">16 · 12 · 2026</p>
       </div>
+      <div class="vseal" aria-hidden="true"><span>G<em>&amp;</em>S</span></div>
       <div class="face front">
       <div class="h mono rv d1" aria-hidden="true"><b class="g">G</b><i></i><em>&amp;</em><b class="s">S</b></div>
       <p class="h h-label rv d2">We invite you<br>to our wedding</p>
@@ -443,19 +441,20 @@ textarea{resize:none;height:34px}
 
   <div class="nav hide" id="nav">
     <div class="dots" id="dots"></div>
-    <button class="prev" id="prev" aria-label="Previous"><svg><use href="#i-up"/></svg></button>
-    <button class="next" id="next">Next</button>
-    <button class="arrow nx" id="nextArrow" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+    <div class="navbox">
+      <button class="prev" id="prev" aria-label="Previous"><svg><use href="#i-up"/></svg></button>
+      <button class="next" id="next">Next</button>
+      <button class="arrow" id="nextArrow" aria-label="Next"><svg><use href="#i-right"/></svg></button>
+    </div>
   </div>
   </div><!-- /card -->
 
   <button class="music" id="music" aria-label="Toggle music"><span class="bars"><i></i><i></i><i></i><i></i></span></button>
-  <audio id="song" src="music.mp3" loop preload="auto"></audio>
+  <audio id="song" src="music.mp3?v=3" loop preload="auto"></audio>
 
   <!-- ============ CARD FLIP REVEAL (hints over the closed card) ============ -->
   <div id="intro" role="button" aria-label="Tap to open the invitation" tabindex="0">
-    <div class="i-t a"><p>You are invited</p></div>
-    <div class="i-t b"><p>Tap to open</p><small>untie the ribbon</small></div>
+        <div class="i-t b"><p>Tap to open</p><small>lift the vellum</small></div>
   </div>
 </main>
 
@@ -572,10 +571,10 @@ function openInvite(){
   const box=document.getElementById('heroBox');
   setMusic(true);
   intro.classList.add('go');
-  box.classList.add('untie');                                   // ribbon slides away, seal pops
-  setTimeout(()=>{box.classList.add('lift');},700);             // card lifts
-  setTimeout(()=>{box.classList.remove('closed','lift');},1250);// card flips over & grows to full size
-  setTimeout(()=>{box.classList.add('done');hero.classList.add('show');musicBtn.classList.add('show');intro.remove();},2900);
+  box.classList.add('lifting');                                   // seal pops, vellum lifts away
+  setTimeout(()=>box.classList.remove('veiled'),700);             // card sharpens & settles to full size
+  setTimeout(()=>{hero.classList.add('show');musicBtn.classList.add('show');},1900);
+  setTimeout(()=>{box.classList.add('done');intro.remove();},2600);
 }
 intro.addEventListener('click',openInvite);
 intro.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openInvite()}});
